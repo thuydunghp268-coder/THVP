@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gameshow Ôn Tập Sát Đề Thi (Đề 08 – 14): Hướng Dẫn Từng Bước &amp; Trò Chơi</title>
+  <style>
+    :root {
+      --bg1: #0b132b;
+      --bg2: #1c2541;
+      --accent: #f59e0b;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --ok: #16a34a;
+      --err: #dc2626;
+      --ink: #0f172a;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--ink);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    #fireworks { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+    .app {
+      width: 100%;
+      max-width: 1040px;
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+    .topbar {
+      background: linear-gradient(90deg, #1d4ed8, #0f172a);
+      color: #fff;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .pill.gold { color: #fde68a; border-color: #f59e0b; }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 10px 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .tab-btn {
+      border: none;
+      background: #fff;
+      color: #1e293b;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+
+    .content { padding: 24px; }
+    .panel { display: none; animation: fade 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 10px; color: #1d4ed8; font-size: 1.08rem; }
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .tag.amber { background: #fef3c7; color: #92400e; }
+
+    /* Step-by-step styling */
+    .steps { list-style: none; padding: 0; margin: 0; }
+    .steps li {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+    .steps.excel li { border-left-color: #d97706; }
+    .steps li b.step-title { color: #1d4ed8; }
+    .steps.excel li b.step-title { color: #b45309; }
+    .kbd {
+      display: inline-block;
+      background: #e2e8f0;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .formula-box {
+      background: #0f172a;
+      color: #fde68a;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: Consolas, monospace;
+      font-size: 0.88rem;
+      margin-top: 8px;
+      line-height: 1.65;
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.96rem;
+      background: linear-gradient(90deg, #2563eb, #1d4ed8);
+      color: #fff;
+    }
+    .btn.gold { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .btn.teal { background: linear-gradient(90deg, #0d9488, #0f766e); }
+    .btn.ghost { background: #e2e8f0; color: #0f172a; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Quiz styles */
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .timer {
+      background: #fef3c7; border: 2px solid #f59e0b; color: #92400e;
+      padding: 5px 12px; border-radius: 999px; font-weight: 800;
+    }
+    .timer.low { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .qbox {
+      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 18px; font-size: 1.12rem; font-weight: 700; margin-bottom: 14px; line-height: 1.5;
+    }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 660px) { .opts { grid-template-columns: 1fr; } }
+    .opt {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 12px;
+      padding: 13px 15px; text-align: left; font-weight: 600; cursor: pointer;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .opt:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
+    .opt.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt.err { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .opt.hide { visibility: hidden; }
+    .fb { margin-top: 12px; padding: 12px 14px; border-radius: 10px; display: none; font-weight: 600; line-height: 1.45; }
+    .fb.show { display: block; }
+    .fb.ok { background: #dcfce7; color: #14532d; }
+    .fb.err { background: #fee2e2; color: #7f1d1d; }
+
+    /* Mini-game 1: Matching */
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-item {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 12px;
+      padding: 12px 14px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
+      transition: all 0.14s; font-size: 0.95rem;
+    }
+    .match-item.selected { border-color: #2563eb; background: #eff6ff; }
+    .match-item.matched { border-color: #16a34a; background: #dcfce7; color: #14532d; cursor: default; }
+    .match-item.wrong-flash { border-color: #dc2626; background: #fee2e2; }
+
+    /* Mini-game 2: Formula Builder */
+    .mini-table {
+      width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.92rem;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid #94a3b8; padding: 7px 9px; text-align: center;
+    }
+    .mini-table th { background: #dbeafe; color: #1e3a8a; }
+    .mini-table td.target { background: #fef3c7; font-weight: 800; color: #92400e; }
+    .slot-zone {
+      min-height: 54px; background: #0f172a; color: #fde68a; border-radius: 12px;
+      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      font-family: Consolas, monospace; font-size: 1.15rem; margin: 10px 0;
+    }
+    .token-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .token {
+      background: #e0e7ff; color: #1e3a8a; border: 2px solid #93c5fd;
+      padding: 8px 14px; border-radius: 10px; font-weight: 800;
+      font-family: Consolas, monospace; cursor: pointer;
+    }
+    .token:hover { background: #bfdbfe; }
+
+    .score-banner {
+      background: #fef3c7; border: 2px solid #f59e0b; border-radius: 14px;
+      padding: 14px 18px; margin-top: 18px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">🎯 GAMESHOW ÔN TẬP SÁT ĐỀ THI (ĐỀ 08 – 14)</div>
+      <div class="pills">
+        <span class="pill gold" id="total-score">⭐ Tổng điểm: 0</span>
+        <button class="tab-btn" id="btn-sound">🔊 Âm thanh</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="theory">📚 1. Hướng dẫn từng bước</button>
+      <button class="tab-btn" data-tab="quiz">❓ 2. Trắc nghiệm sát đề (12 câu)</button>
+      <button class="tab-btn" data-tab="match">🧩 3. Ghép cặp đúng đề (6 cặp)</button>
+      <button class="tab-btn" data-tab="formula">🧮 4. Lắp công thức từ bảng đề (6 bài)</button>
+    </div>
+
+    <div class="content">
+      <!-- TAB 1: STEP-BY-STEP THEORY -->
+      <section id="tab-theory" class="panel active">
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">PHẦN I: CÁC BƯỚC LÀM WORD (5,0 ĐIỂM)</span>
+            <h3>Thực hiện chuẩn thể thức Thông báo &amp; Công văn</h3>
+            <ol class="steps">
+              <li><b class="step-title">Bước 1 – Căn lề &amp; Khổ giấy:</b> Vào thẻ <span class="kbd">Layout</span> → <span class="kbd">Size</span> → chọn <b>A4</b>. Chọn <span class="kbd">Margins</span> → <span class="kbd">Custom Margins</span> → đặt Trên <b>2 cm</b>, Dưới <b>2 cm</b>, Trái <b>3 cm</b>, Phải <b>2 cm</b> → <span class="kbd">OK</span>.</li>
+              <li><b class="step-title">Bước 2 – Cài phông &amp; Dãn dòng chung:</b> Nhấn <span class="kbd">Ctrl + A</span> → chọn phông <b>Times New Roman</b>. Vào <span class="kbd">Home</span> → mở mũi tên nhóm <b>Paragraph</b> → <i>Spacing After</i>: <b>6 pt</b>; <i>Line spacing</i>: chọn <b>Multiple</b> → gõ <b>1.15</b> (Thông báo) hoặc <b>1.2</b> (Công văn).</li>
+              <li><b class="step-title">Bước 3 – Dựng phần đầu 2 cột ẩn viền:</b> Vào <span class="kbd">Insert</span> → <span class="kbd">Table</span> → tạo bảng <b>2 cột × 1 hàng</b>. Cột trái gõ Cơ quan ban hành, Số ký hiệu (và <i>V/v...</i> nếu là Công văn); cột phải gõ Quốc hiệu, Tiêu ngữ, <i>Địa danh, ngày... tháng... năm...</i> → Chọn bảng → <span class="kbd">Table Design</span> → <span class="kbd">Borders</span> → <b>No Border</b>.</li>
+              <li><b class="step-title">Bước 4 – Gạch ngang &amp; Nhập nội dung:</b> Gõ đường gạch ngang ngắn dưới cơ quan ban hành &amp; dưới Tiêu ngữ (hoặc dùng <span class="kbd">Insert</span> → <span class="kbd">Shapes</span> → Line). Nhập đủ nội dung, bôi đen định dạng đúng cỡ chữ: Quốc hiệu/Tiêu ngữ <b>12 pt đậm</b>; <b>THÔNG BÁO 14 pt đậm giữa</b>; trích yếu <b>13 pt đậm giữa</b>; thân văn bản <b>13 pt căn đều</b> (<span class="kbd">Ctrl + J</span>).</li>
+              <li><b class="step-title">Bước 5 – Phần ký &amp; Số trang Footer:</b> Tạo bảng <b>2 cột × 1 hàng</b> ẩn viền ở cuối văn bản, nhập phần ký ban hành ở <b>cột phải</b> (căn giữa). Vào <span class="kbd">Insert</span> → <span class="kbd">Page Number</span> → <span class="kbd">Bottom of Page</span> → chọn mẫu số trang ở giữa (Footer).</li>
+            </ol>
+          </div>
+          <div class="card">
+            <span class="tag amber">PHẦN II: CÁC BƯỚC LÀM EXCEL (5,0 ĐIỂM)</span>
+            <h3>Thực hiện bảng Dự trù vật tư &amp; Bảng kê bán hàng</h3>
+            <ol class="steps excel">
+              <li><b class="step-title">Bước 1 – Nhập dữ liệu gốc:</b> Nhập đầy đủ tiêu đề cột và dữ liệu số thô (<b>không gõ dấu chấm</b> hay chữ “VNĐ” khi nhập Đơn giá, Số lượng, Phí vận chuyển). Gõ chữ <b>Tổng cộng</b> ở dòng cuối.</li>
+              <li><b class="step-title">Bước 2 – Lập công thức cho dòng đầu tiên:</b> Đặt con trỏ vào ô cần tính ở dòng 2 (bắt đầu bằng dấu <span class="kbd">=</span>), nhập công thức → nhấn <span class="kbd">Enter</span> → kéo góc dưới bên phải ô (<i>Fill Handle</i>) xuống các dòng còn lại.</li>
+              <li><b class="step-title">Bước 3 – Tính dòng Tổng cộng bằng hàm SUM:</b> Chọn ô dưới mỗi cột cần cộng → gõ <span class="kbd">=SUM(</span> → bôi đen vùng dữ liệu từ dòng đầu đến dòng cuối → đóng ngoặc <span class="kbd">)</span> → <span class="kbd">Enter</span>.</li>
+              <li><b class="step-title">Bước 4 – Định dạng tiền tệ VNĐ:</b> Bôi đen các cột tiền → nhấn <span class="kbd">Ctrl + 1</span> → thẻ <span class="kbd">Number</span> → chọn <b>Custom</b> → tại ô <i>Type</i> gõ: <span class="kbd">#,##0 "VNĐ"</span> → <span class="kbd">OK</span>.</li>
+              <li><b class="step-title">Bước 5 – Kẻ khung, tô nền &amp; AutoFit:</b> Bôi đen toàn bảng → <span class="kbd">Home</span> → <span class="kbd">Borders</span> → <b>All Borders</b>. Bôi đậm và tô màu nền nhạt (<i>Fill Color</i>) cho dòng tiêu đề &amp; dòng Tổng cộng. Nháy đúp biên phải tiêu đề cột để <b>AutoFit</b>, đảm bảo không hiện lỗi <span class="kbd">###</span>.</li>
+            </ol>
+            <div class="formula-box">
+              Thành tiền / Doanh thu = Đơn giá * Số lượng (VD: =D2*E2)<br/>
+              Giảm giá 5% &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = Thành tiền * 5% (VD: =F2*5%)<br/>
+              Thực trả &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = Thành tiền - Giảm giá (VD: =F2-G2)<br/>
+              Tổng thanh toán &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = Doanh thu + Phí VC (VD: =E2+F2)<br/>
+              Tổng cộng &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =SUM(E2:E6)
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn gold" onclick="switchTab('quiz')">Vào Trắc nghiệm sát đề ➜</button>
+          <button class="btn teal" onclick="switchTab('match')">Vào Trò chơi Ghép cặp 🧩</button>
+          <button class="btn" onclick="switchTab('formula')">Vào Lắp ráp công thức 🧮</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: QUIZ -->
+      <section id="tab-quiz" class="panel">
+        <div class="meta">
+          <span class="tag" id="q-round">Câu 1/12</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="tab-btn" id="q-5050">50:50</button>
+            <button class="tab-btn" id="q-hint">💡 Gợi ý</button>
+            <span class="timer" id="q-timer">⏱ 25s</span>
+          </div>
+        </div>
+        <div class="qbox" id="q-text"></div>
+        <div class="fb" id="q-hint-box" style="background:#eff6ff;color:#1e3a8a;"></div>
+        <div class="opts" id="q-opts"></div>
+        <div class="fb" id="q-fb"></div>
+        <div style="margin-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <button class="btn ghost" id="q-reset">🔄 Chơi lại vòng hỏi</button>
+          <button class="btn" id="q-next" style="display:none;">Câu tiếp theo ➜</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: MATCHING GAME -->
+      <section id="tab-match" class="panel">
+        <span class="tag">TRÒ CHƠI 1: GHÉP CẶP THEO ĐỀ THI</span>
+        <h3 style="margin:4px 0 6px; color:#1d4ed8;">Ghép đúng Yêu cầu / Hạng mục với Thông số &amp; Kết quả chuẩn trong đề</h3>
+        <p style="margin:0 0 12px; color:#475569;">Chọn 1 thẻ ở cột trái rồi chọn thẻ tương ứng ở cột phải (+15 điểm/cặp).</p>
+        <div class="match-grid">
+          <div id="match-left"></div>
+          <div id="match-right"></div>
+        </div>
+        <div id="match-status" class="fb"></div>
+        <div style="margin-top:12px;">
+          <button class="btn ghost" id="match-reset">🔄 Xáo trộn lại</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: FORMULA BUILDER GAME -->
+      <section id="tab-formula" class="panel">
+        <span class="tag amber">TRÒ CHƠI 2: LẮP CÔNG THỨC TỪ BẢNG ĐỀ THỰC TẾ</span>
+        <h3 style="margin:4px 0 6px; color:#0f766e;" id="fb-task"></h3>
+        <p style="margin:0 0 6px; color:#475569;">Quan sát bảng trích từ đề thi, bấm các mảnh ghép để tạo đúng công thức cho ô tô màu vàng (+20 điểm/bài).</p>
+        <div id="fb-table-wrap"></div>
+        <div class="slot-zone" id="fb-slot"><span style="color:#94a3b8;font-size:0.95rem;">Công thức của bạn sẽ hiện ở đây...</span></div>
+        <div class="token-bank" id="fb-bank"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn teal" id="fb-check">✔ Kiểm tra công thức</button>
+          <button class="btn ghost" id="fb-clear">⌫ Xóa</button>
+          <button class="btn" id="fb-next" style="display:none;">Bài tiếp theo ➜</button>
+        </div>
+        <div class="fb" id="fb-msg"></div>
+      </section>
+
+      <div class="score-banner">
+        <span id="summary-text">Hoàn thành cả 3 phần để xem tổng điểm và bắn pháo hoa chúc mừng!</span>
+        <button class="btn gold" id="btn-celebrate">🎉 Tổng kết &amp; Pháo hoa</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let totalScore = 0, soundOn = true;
+    const $ = id => document.getElementById(id);
+
+    function addScore(pts) {
+      totalScore += pts;
+      $("total-score").textContent = `⭐ Tổng điểm: ${totalScore}`;
+    }
+
+    function playTone(freq, dur, type="sine", vol=0.11) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type; osc.frequency.value = freq; gain.gain.value = vol;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.stop(ctx.currentTime + dur);
+      } catch(e) {}
+    }
+    const sfxOk = () => { playTone(523,0.12); setTimeout(()=>playTone(659,0.12),90); setTimeout(()=>playTone(784,0.22),180); };
+    const sfxErr = () => { playTone(210,0.22,"sawtooth",0.08); };
+
+    $("btn-sound").onclick = () => {
+      soundOn = !soundOn;
+      $("btn-sound").textContent = soundOn ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
+    };
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+    }
+    document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+    // --- TAB 2: QUIZ (12 câu sát Đề 08, 02, 09-14) ---
+    const QUIZ = [
+      {
+        q: "[Word – Dạng Thông báo] Trong Đề 08, 09, 11, 13, thông số dãn dòng và khoảng cách sau đoạn (Space After) được yêu cầu là:",
+        opts: ["Line spacing 1.15 lines; Space After 6 pt", "Line spacing 1.2 lines; Space After 6 pt", "Line spacing 1.5 lines; Space After 12 pt", "Line spacing 1.0 line; Space After 0 pt"],
+        ans: 0,
+        hint: "Thông báo là 1.15 lines, còn Công văn mới là 1.2 lines.",
+        exp: "Đúng! Mẫu Thông báo yêu cầu Line spacing 1.15 lines; Space After 6 pt."
+      },
+      {
+        q: "[Word – Dạng Công văn] Trong Đề 02, 10, 12, 14, phần nào bắt buộc phải in nghiêng theo yêu cầu bố cục?",
+        opts: ["Quốc hiệu và Tiêu ngữ", "Tên cơ quan ban hành", "Địa danh, ngày tháng năm và dòng trích yếu (V/v...)", "Toàn bộ phần thân văn bản"],
+        ans: 2,
+        hint: "Ví dụ: Hải Phòng, ngày 22 tháng 12 năm 2026 và V/v mượn hội trường...",
+        exp: "Chính xác! Yêu cầu e của các đề Công văn quy định in nghiêng địa danh, ngày tháng năm và dòng V/v..."
+      },
+      {
+        q: "[Word – Page Setup] Căn lề chuẩn của tất cả các đề (08, 02, 09 – 14) trên khổ giấy A4 là:",
+        opts: ["Trên 2 cm, Dưới 2 cm, Trái 2 cm, Phải 2 cm", "Trên 2 cm, Dưới 2 cm, Trái 3 cm, Phải 2 cm", "Trên 2.5 cm, Dưới 2.5 cm, Trái 3 cm, Phải 2 cm", "Trên 3 cm, Dưới 2 cm, Trái 2 cm, Phải 2 cm"],
+        ans: 1,
+        hint: "Lề trái luôn để 3 cm.",
+        exp: "Đúng! Page Setup chuẩn là Trên 2 cm – Dưới 2 cm – Trái 3 cm – Phải 2 cm, khổ A4."
+      },
+      {
+        q: "[Word – Bố cục] Trong các đề mẫu, phần đầu văn bản và phần ký ban hành được trình bày thế nào cho thẳng hàng?",
+        opts: ["Căn giữa rồi nhấn Tab liên tục", "Tạo bảng 2 cột ẩn viền (trái/phải)", "Chia 2 cột Columns cho toàn trang", "Chèn 2 Text Box rời nhau"],
+        ans: 1,
+        hint: "Không để lộ đường kẻ khung của bảng.",
+        exp: "Chuẩn xác! Dùng bảng 2 cột ẩn viền (No Border) giúp 2 khối luôn thẳng hàng."
+      },
+      {
+        q: "[Word – Cỡ chữ] Trong Đề 08, 09, 11, 13, cỡ chữ của dòng 'THÔNG BÁO' và phần 'Trích yếu nội dung' lần lượt là:",
+        opts: ["14 pt và 13 pt (đều in đậm, căn giữa)", "16 pt và 12 pt (in nghiêng, căn trái)", "13 pt và 13 pt (in thường, căn đều)", "12 pt và 12 pt (in đậm, căn giữa)"],
+        ans: 0,
+        hint: "Tên loại văn bản lớn hơn nội dung 1 cỡ chữ.",
+        exp: "Đúng! THÔNG BÁO cỡ 14 pt (đậm, giữa), trích yếu cỡ 13 pt (đậm, giữa)."
+      },
+      {
+        q: "[Excel – Đề 08] Giấy A4 (ram 500 tờ) có Đơn giá 65.000, Số lượng 10. Vậy Thành tiền và Giảm giá 5% là:",
+        opts: ["650.000 và 32.500", "650.000 và 3.250", "65.000 và 3.250", "650.000 và 65.000"],
+        ans: 0,
+        hint: "65.000 × 10 = 650.000; lấy 650.000 × 5%.",
+        exp: "Chính xác! Thành tiền = 650.000 VNĐ; Giảm giá 5% = 32.500 VNĐ."
+      },
+      {
+        q: "[Excel – Đề 09] Áo đồng phục lớp có Đơn giá 120.000, Số lượng 32. Thành tiền là 3.840.000, Giảm giá 5% là 192.000. Thực trả là:",
+        opts: ["4.032.000", "3.648.000", "3.658.000", "3.840.000"],
+        ans: 1,
+        hint: "Thực trả = Thành tiền - Giảm giá.",
+        exp: "Đúng! 3.840.000 - 192.000 = 3.648.000 VNĐ."
+      },
+      {
+        q: "[Excel – Đề 10] Chuột quang có dây (PK01): Đơn giá 85.000, Số lượng bán 15, Phí vận chuyển 25.000. Tổng thanh toán là:",
+        opts: ["1.275.000", "1.300.000", "1.250.000", "1.325.000"],
+        ans: 1,
+        hint: "Doanh thu = 85.000 × 15 = 1.275.000, sau đó cộng phí vận chuyển.",
+        exp: "Chính xác! 1.275.000 + 25.000 = 1.300.000 VNĐ."
+      },
+      {
+        q: "[Excel – Đề 11] Bìa nút A4 có Đơn giá 5.000, Số lượng 40. Thành tiền là 200.000. Giảm giá 5% bằng bao nhiêu?",
+        opts: ["5.000", "10.000", "15.000", "20.000"],
+        ans: 1,
+        hint: "200.000 × 0.05.",
+        exp: "Đúng rồi! 200.000 × 5% = 10.000 VNĐ (Thực trả = 190.000 VNĐ)."
+      },
+      {
+        q: "[Excel – Đề 12] Bảng kê bán hàng quà lưu niệm: Sổ tay A5 (28.000 × 20), Phí vận chuyển 15.000. Doanh thu là:",
+        opts: ["560.000", "575.000", "545.000", "280.000"],
+        ans: 0,
+        hint: "Doanh thu chỉ nhân Đơn giá với Số lượng bán, chưa cộng phí vận chuyển.",
+        exp: "Chính xác! Doanh thu = 28.000 × 20 = 560.000 VNĐ (Tổng thanh toán = 575.000 VNĐ)."
+      },
+      {
+        q: "[Excel – Đề 14] Công thức tính dòng Tổng cộng của cột Thực trả từ H2 đến H6 là:",
+        opts: ["=COUNT(H2:H6)", "=SUM(H2:H6)", "=AVERAGE(H2:H6)", "=MAX(H2:H6)"],
+        ans: 1,
+        hint: "Tất cả các đề đều yêu cầu dùng hàm tính tổng.",
+        exp: "Đúng! Dùng =SUM(H2:H6) để tính tổng cột Thực trả."
+      },
+      {
+        q: "[Excel – Định dạng] Trong bảng kê bán hàng (Đề 02, 10, 12, 13), để các cột tiền có đơn vị VNĐ không bị hiển thị lỗi ###, em cần:",
+        opts: ["Xóa bớt chữ VNĐ", "Dùng AutoFit tự động điều chỉnh độ rộng cột", "Chuyển sang cỡ chữ 6 pt", "Gộp ô tiêu đề với dòng dữ liệu"],
+        ans: 1,
+        hint: "Yêu cầu e của các đề bán hàng ghi rõ tên thao tác này.",
+        exp: "Chuẩn xác! Điều chỉnh độ rộng cột (AutoFit) để không hiển thị dấu ###."
+      }
+    ];
+    let qIdx=0, qAns=false, u50=false, uHint=false, qTime=25, qTimer=null;
+    const keys=["A","B","C","D"];
+
+    function renderQ() {
+      qAns=false; clearInterval(qTimer); qTime=25;
+      $("q-round").textContent = `Câu ${qIdx+1}/${QUIZ.length}`;
+      $("q-text").textContent = QUIZ[qIdx].q;
+      $("q-hint-box").style.display="none";
+      $("q-fb").className="fb"; $("q-fb").textContent="";
+      $("q-next").style.display="none";
+      $("q-5050").disabled=u50; $("q-hint").disabled=uHint;
+      $("q-timer").textContent=`⏱ ${qTime}s`; $("q-timer").classList.remove("low");
+
+      const wrap=$("q-opts"); wrap.innerHTML="";
+      QUIZ[qIdx].opts.forEach((o,i)=>{
+        const b=document.createElement("button");
+        b.className="opt"; b.innerHTML=`<b>${keys[i]}.</b> <span>${o}</span>`;
+        b.onclick=()=>pickQ(i);
+        wrap.appendChild(b);
+      });
+      qTimer=setInterval(()=>{
+        qTime--; $("q-timer").textContent=`⏱ ${qTime}s`;
+        if(qTime<=7) $("q-timer").classList.add("low");
+        if(qTime<=0){ clearInterval(qTimer); if(!qAns) pickQ(-1); }
+      },1000);
+    }
+
+    function pickQ(i) {
+      if(qAns) return; qAns=true; clearInterval(qTimer);
+      const item=QUIZ[qIdx];
+      [...document.querySelectorAll("#q-opts .opt")].forEach((b,idx)=>{
+        b.disabled=true;
+        if(idx===item.ans) b.classList.add("ok");
+        if(idx===i && i!==item.ans) b.classList.add("err");
+      });
+      const fb=$("q-fb");
+      if(i===item.ans){ addScore(10); fb.className="fb show ok"; fb.textContent=`✅ +10 điểm! ${item.exp}`; sfxOk(); }
+      else { fb.className="fb show err"; fb.textContent=`❌ Đáp án đúng: ${keys[item.ans]}. ${item.exp}`; sfxErr(); }
+      $("q-next").style.display="inline-block";
+      $("q-next").textContent = qIdx===QUIZ.length-1 ? "Chơi lại vòng hỏi 🔄" : "Câu tiếp theo ➜";
+    }
+
+    $("q-5050").onclick=()=>{ if(u50||qAns) return; u50=true; $("q-5050").disabled=true;
+      const wrong=[0,1,2,3].filter(i=>i!==QUIZ[qIdx].ans).sort(()=>Math.random()-0.5).slice(0,2);
+      wrong.forEach(i=>document.querySelectorAll("#q-opts .opt")[i].classList.add("hide"));
+    };
+    $("q-hint").onclick=()=>{ if(uHint||qAns) return; uHint=true; $("q-hint").disabled=true;
+      $("q-hint-box").textContent="💡 "+QUIZ[qIdx].hint; $("q-hint-box").style.display="block";
+    };
+    $("q-next").onclick=()=>{ qIdx++; if(qIdx>=QUIZ.length){ qIdx=0; u50=false; uHint=false; } renderQ(); };
+    $("q-reset").onclick=()=>{ qIdx=0; u50=false; uHint=false; renderQ(); };
+    renderQ();
+
+    // --- TAB 3: MATCHING GAME (6 cặp sát đề) ---
+    const PAIRS = [
+      { id: 1, l: "Thông báo (Đề 08, 09, 11, 13)", r: "Line spacing 1.15 lines; Space After 6 pt" },
+      { id: 2, l: "Công văn (Đề 02, 10, 12, 14)", r: "Line spacing 1.2 lines; in nghiêng dòng V/v..." },
+      { id: 3, l: "Thang điểm mỗi đề", r: "Word 5,0 điểm + Excel 5,0 điểm (60 phút)" },
+      { id: 4, l: "Bảng dự trù vật tư (Đề 08, 09, 11, 14)", r: "Tính Thành tiền, Giảm giá 5%, Thực trả" },
+      { id: 5, l: "Bảng kê bán hàng (Đề 02, 10, 12, 13)", r: "Tính Doanh thu, cộng Phí vận chuyển" },
+      { id: 6, l: "AutoFit & All Borders", r: "Kẻ khung toàn bảng, không bị lỗi ###" }
+    ];
+    let selL=null, matchedCount=0;
+
+    function initMatch() {
+      selL=null; matchedCount=0;
+      $("match-status").className="fb"; $("match-status").textContent="";
+      const left=$("match-left"), right=$("match-right");
+      left.innerHTML=""; right.innerHTML="";
+      const rShuffled=[...PAIRS].sort(()=>Math.random()-0.5);
+      PAIRS.forEach(p=>{
+        const d=document.createElement("div"); d.className="match-item"; d.textContent=p.l; d.dataset.id=p.id;
+        d.onclick=()=>{
+          if(d.classList.contains("matched")) return;
+          document.querySelectorAll("#match-left .match-item").forEach(x=>x.classList.remove("selected"));
+          d.classList.add("selected"); selL=p.id;
+        };
+        left.appendChild(d);
+      });
+      rShuffled.forEach(p=>{
+        const d=document.createElement("div"); d.className="match-item"; d.textContent=p.r; d.dataset.id=p.id;
+        d.onclick=()=>{
+          if(d.classList.contains("matched") || selL===null) return;
+          const lEl=document.querySelector(`#match-left .match-item[data-id="${selL}"]`);
+          if(selL===p.id){
+            lEl.classList.remove("selected"); lEl.classList.add("matched");
+            d.classList.add("matched");
+            selL=null; matchedCount++; addScore(15); sfxOk();
+            if(matchedCount===PAIRS.length){
+              $("match-status").className="fb show ok";
+              $("match-status").textContent="🎉 Xuất sắc! Bạn đã ghép đúng toàn bộ 6 cặp sát đề (+90 điểm)!";
+            }
+          } else {
+            d.classList.add("wrong-flash"); sfxErr();
+            setTimeout(()=>d.classList.remove("wrong-flash"), 450);
+          }
+        };
+        right.appendChild(d);
+      });
+    }
+    $("match-reset").onclick=initMatch;
+    initMatch();
+
+    // --- TAB 4: FORMULA BUILDER (6 bài trích trực tiếp từ bảng đề 08 – 14) ---
+    const TASKS = [
+      {
+        title: "Bài 1/6 (Đề 08): Tính Thành tiền cho Giấy A4 tại ô F2",
+        table: `<tr><th></th><th>B (Tên vật tư)</th><th>D (Đơn giá)</th><th>E (Số lượng)</th><th>F (Thành tiền)</th></tr>
+                <tr><td><b>2</b></td><td>Giấy A4 (ram 500 tờ)</td><td>65000</td><td>10</td><td class="target">? (F2)</td></tr>`,
+        target: "=D2*E2",
+        tokens: ["=", "D2", "*", "E2", "+", "SUM"]
+      },
+      {
+        title: "Bài 2/6 (Đề 09): Tính Giảm giá 5% cho Áo đồng phục lớp tại ô G2",
+        table: `<tr><th></th><th>B (Tên mặt hàng)</th><th>F (Thành tiền)</th><th>G (Giảm giá 5%)</th></tr>
+                <tr><td><b>2</b></td><td>Áo đồng phục lớp</td><td>3840000</td><td class="target">? (G2)</td></tr>`,
+        target: "=F2*5%",
+        tokens: ["=", "F2", "*", "5%", "-", "0.5"]
+      },
+      {
+        title: "Bài 3/6 (Đề 10): Tính Tổng thanh toán cho Chuột quang tại ô G2",
+        table: `<tr><th></th><th>B (Tên sản phẩm)</th><th>E (Doanh thu)</th><th>F (Phí vận chuyển)</th><th>G (Tổng thanh toán)</th></tr>
+                <tr><td><b>2</b></td><td>Chuột quang có dây</td><td>1275000</td><td>25000</td><td class="target">? (G2)</td></tr>`,
+        target: "=E2+F2",
+        tokens: ["=", "E2", "+", "F2", "*", "-"]
+      },
+      {
+        title: "Bài 4/6 (Đề 11): Tính Thực trả cho Bìa nút A4 tại ô H5",
+        table: `<tr><th></th><th>B (Tên vật tư)</th><th>F (Thành tiền)</th><th>G (Giảm giá 5%)</th><th>H (Thực trả)</th></tr>
+                <tr><td><b>5</b></td><td>Bìa nút A4</td><td>200000</td><td>10000</td><td class="target">? (H5)</td></tr>`,
+        target: "=F5-G5",
+        tokens: ["=", "F5", "-", "G5", "+", "F2"]
+      },
+      {
+        title: "Bài 5/6 (Đề 12): Tính Doanh thu cho Sổ tay ghi chép A5 tại ô E2",
+        table: `<tr><th></th><th>B (Tên sản phẩm)</th><th>C (Đơn giá)</th><th>D (Số lượng bán)</th><th>E (Doanh thu)</th></tr>
+                <tr><td><b>2</b></td><td>Sổ tay ghi chép A5</td><td>28000</td><td>20</td><td class="target">? (E2)</td></tr>`,
+        target: "=C2*D2",
+        tokens: ["=", "C2", "*", "D2", "+", "SUM"]
+      },
+      {
+        title: "Bài 6/6 (Đề 14): Tính Tổng cộng cột Thực trả (H2 đến H6) tại ô H7",
+        table: `<tr><th></th><th>B (Tên vật tư)</th><th>H (Thực trả)</th></tr>
+                <tr><td><b>2–6</b></td><td>5 mặt hàng (Băng rôn → Túi giấy)</td><td>427500 ... 380000</td></tr>
+                <tr><td><b>7</b></td><td><b>Tổng cộng</b></td><td class="target">? (H7)</td></tr>`,
+        target: "=SUM(H2:H6)",
+        tokens: ["=", "SUM", "(", "H2:H6", ")", "*"]
+      }
+    ];
+    let fbIdx=0, fbTokens=[];
+
+    function renderFB() {
+      fbTokens=[];
+      $("fb-task").textContent=TASKS[fbIdx].title;
+      $("fb-table-wrap").innerHTML=`<table class="mini-table">${TASKS[fbIdx].table}</table>`;
+      $("fb-slot").innerHTML='<span style="color:#94a3b8;font-size:0.95rem;">Công thức của bạn sẽ hiện ở đây...</span>';
+      $("fb-msg").className="fb"; $("fb-msg").textContent="";
+      $("fb-next").style.display="none";
+      const bank=$("fb-bank"); bank.innerHTML="";
+      [...TASKS[fbIdx].tokens].sort(()=>Math.random()-0.5).forEach(t=>{
+        const b=document.createElement("button"); b.className="token"; b.textContent=t;
+        b.onclick=()=>{
+          fbTokens.push(t);
+          $("fb-slot").textContent=fbTokens.join("");
+        };
+        bank.appendChild(b);
+      });
+    }
+
+    $("fb-clear").onclick=()=>{ fbTokens=[]; $("fb-slot").innerHTML='<span style="color:#94a3b8;font-size:0.95rem;">Công thức của bạn sẽ hiện ở đây...</span>'; $("fb-msg").className="fb"; };
+    $("fb-check").onclick=()=>{
+      const expr=fbTokens.join("");
+      const msg=$("fb-msg");
+      if(expr===TASKS[fbIdx].target){
+        addScore(20); sfxOk();
+        msg.className="fb show ok"; msg.textContent=`✅ Chính xác! ${expr} (+20 điểm)`;
+        $("fb-next").style.display="inline-block";
+        $("fb-next").textContent = fbIdx===TASKS.length-1 ? "Chơi lại từ đầu 🔄" : "Bài tiếp theo ➜";
+      } else {
+        sfxErr();
+        msg.className="fb show err"; msg.textContent=`❌ Chưa đúng (${expr || "trống"}). Thử bấm Xóa và ghép lại nhé!`;
+      }
+    };
+    $("fb-next").onclick=()=>{ fbIdx=(fbIdx+1)%TASKS.length; renderFB(); };
+    renderFB();
+
+    // --- FIREWORKS ---
+    const canvas=$("fireworks"), ctx=canvas.getContext("2d");
+    let parts=[], fwTimer=null, raf=null;
+    const resize=()=>{ canvas.width=innerWidth; canvas.height=innerHeight; };
+    addEventListener("resize", resize); resize();
+    function burst(){
+      const x=Math.random()*canvas.width*0.8+canvas.width*0.1;
+      const y=Math.random()*canvas.height*0.4+60;
+      const cols=["#fde047","#60a5fa","#34d399","#f472b6","#fb923c"];
+      const c=cols[Math.floor(Math.random()*cols.length)];
+      for(let i=0;i<36;i++){
+        const a=(Math.PI*2*i)/36, sp=2+Math.random()*4;
+        parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,alpha:1,color:c});
+      }
+    }
+    function loop(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      parts=parts.filter(p=>p.alpha>0.02);
+      parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.alpha-=0.017; ctx.globalAlpha=p.alpha; ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,3.2,0,Math.PI*2); ctx.fill(); });
+      ctx.globalAlpha=1;
+      if(parts.length||fwTimer) raf=requestAnimationFrame(loop);
+    }
+    $("btn-celebrate").onclick=()=>{
+      sfxOk();
+      $("summary-text").textContent=`🏆 Tổng điểm hiện tại: ${totalScore} điểm — Sẵn sàng chinh phục bài thi thực hành 60 phút!`;
+      if(fwTimer) clearInterval(fwTimer);
+      burst(); fwTimer=setInterval(burst, 850);
+      setTimeout(()=>{ clearInterval(fwTimer); fwTimer=null; }, 5000);
+      loop();
+    };
+  </script>
+</body>
+</html>
